@@ -1,0 +1,207 @@
+{
+  "overview": {
+    "title": "Rust Learning Journey",
+    "intro": "Rust is a fast, reliable systems language that guarantees memory safety without a garbage collector. This path keeps the reading light and the coding heavy so you can learn by doing with an AI guide at your side.",
+    "keyPoints": [
+      "Rust combines C/C++ performance with fearless concurrency",
+      "Ownership and borrowing give you control without data races",
+      "You will build, experiment, and refine solutions with instant AI feedback"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "lesson-variables",
+      "title": "Variables and Data Types",
+      "summary": "Immutable by default—opt-in to mutability when you need it.",
+      "concept": "Rust bindings are immutable unless declared with `mut`. Scalars (integers, floats, booleans, chars) and compound types (tuples, arrays) form the core data types.",
+      "example": "fn main() {\n    let x = 5;\n    println!(\"x = {}\", x);\n\n    let mut y = 10;\n    y += 5;\n    println!(\"y = {}\", y);\n}\n",
+      "tryIt": {
+        "prompt": "Declare one immutable and one mutable variable. Print both. Modify the mutable value and print again to observe the change.",
+        "starterCode": "fn main() {\n    // TODO: declare an immutable binding\n    // TODO: declare a mutable binding and modify it\n}\n",
+        "objectives": [
+          "Use `let` for the immutable binding",
+          "Use `let mut` for the mutable binding",
+          "Print initial and final values"
+        ]
+      },
+      "aiContext": {
+        "successCriteria": [
+          "Program prints both variables before and after mutation",
+          "Mutable binding declared with `mut`"
+        ],
+        "commonPitfalls": [
+          "Trying to reassign an immutable binding",
+          "Forgetting to use `println!` macros"
+        ]
+      }
+    },
+    {
+      "id": "lesson-ownership",
+      "title": "Ownership and Moves",
+      "summary": "Only one owner at a time—moves transfer responsibility.",
+      "concept": "Every value has a unique owner. Assigning or passing ownership moves it. After the move the previous binding is invalid, preventing dangling references.",
+      "example": "fn main() {\n    let s1 = String::from(\"hello\");\n    let s2 = s1; // ownership moves\n    println!(\"{}\", s2);\n    // println!(\"{}\", s1); // would not compile\n}\n",
+      "tryIt": {
+        "prompt": "Move ownership between variables and into a function. Show that the original binding cannot be used after the move.",
+        "starterCode": "fn takes_ownership(text: String) {\n    println!(\"Taking: {}\", text);\n}\n\nfn main() {\n    let greeting = String::from(\"hello\");\n    // TODO: move greeting into another variable and into the function\n}\n",
+        "objectives": [
+          "Demonstrate a move between bindings",
+          "Call `takes_ownership` with the moved value",
+          "Explain via comments what becomes invalid"
+        ]
+      },
+      "aiContext": {
+        "successCriteria": [
+          "Ownership moved without cloning",
+          "Use of moved value after transfer is avoided"
+        ],
+        "commonPitfalls": [
+          "Borrowing when a move is intended",
+          "Attempting to use the moved-from binding"
+        ]
+      }
+    },
+    {
+      "id": "lesson-borrowing",
+      "title": "Functions and Borrowing",
+      "summary": "Borrow immutably for reads, mutably for changes.",
+      "concept": "Borrowing lets you access data without taking ownership. Multiple immutable borrows are allowed; only one mutable borrow can exist at a time.",
+      "example": "fn print_length(s: &String) {\n    println!(\"Length: {}\", s.len());\n}\n\nfn main() {\n    let s = String::from(\"world\");\n    print_length(&s);\n    println!(\"Still valid: {}\", s);\n}\n",
+      "tryIt": {
+        "prompt": "Write `push_suffix` that takes a mutable borrow, appends text, and returns nothing. Call it and show that the original string updates.",
+        "starterCode": "fn push_suffix(base: &mut String, suffix: &str) {\n    // TODO: append suffix to the base string\n}\n\nfn main() {\n    let mut message = String::from(\"Hello\");\n    // TODO: borrow message mutably and call push_suffix\n    // TODO: print the result\n}\n",
+        "objectives": [
+          "Accept a mutable reference in the helper function",
+          "Use `push_str` or `push` to extend the string",
+          "Demonstrate borrow rules in action"
+        ]
+      },
+      "aiContext": {
+        "successCriteria": [
+          "Function signature uses `&mut String`",
+          "Caller passes a mutable borrow and prints updated string"
+        ],
+        "commonPitfalls": [
+          "Trying to return the borrowed reference",
+          "Creating simultaneous mutable and immutable borrows"
+        ]
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "practice-factorial",
+      "title": "Recursive Factorial",
+      "summary": "Implement recursion while handling base cases safely.",
+      "prompt": "Write `fn factorial(n: u32) -> u64` that returns the product of integers from 1..=n using recursion.",
+      "starterCode": "fn factorial(n: u32) -> u64 {\n    // TODO\n}\n\nfn main() {\n    println!(\"{}\", factorial(5));\n}\n",
+      "aiContext": {
+        "successCriteria": [
+          "Handles n == 0 as base case",
+          "No integer overflow for small inputs"
+        ],
+        "commonPitfalls": [
+          "Missing base case leading to stack overflow"
+        ]
+      }
+    },
+    {
+      "id": "practice-average",
+      "title": "Average Calculator",
+      "summary": "Summarise numeric data from user input.",
+      "prompt": "Read whitespace-separated numbers from stdin and print their average. Ignore empty input gracefully.",
+      "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    // TODO: read stdin, parse numbers, compute average\n}\n",
+      "aiContext": {
+        "successCriteria": [
+          "Parses input into f64 values",
+          "Handles division by zero by reporting no data"
+        ],
+        "commonPitfalls": [
+          "Panicking on parse errors"
+        ]
+      }
+    },
+    {
+      "id": "practice-rectangle",
+      "title": "Rectangle Struct",
+      "summary": "Model shapes with structs and methods.",
+      "prompt": "Create a `Rectangle` struct with width/height fields and implement `area` and `perimeter` methods.",
+      "starterCode": "// TODO: define struct and impl block\nfn main() {\n    // TODO: instantiate and print area/perimeter\n}\n",
+      "aiContext": {
+        "successCriteria": [
+          "Uses `impl Rectangle` with methods",
+          "Returns correct area and perimeter"
+        ],
+        "commonPitfalls": [
+          "Forgetting `&self` in method signatures"
+        ]
+      }
+    },
+    {
+      "id": "practice-calculator",
+      "title": "Match-Based Calculator",
+      "summary": "Dispatch operations with pattern matching.",
+      "prompt": "Implement a CLI calculator that parses `a op b` and uses `match` to handle `+`, `-`, `*`, and `/`.",
+      "starterCode": "// TODO: parse args and match on operator\nfn main() {\n    // Suggested: use std::env::args()\n}\n",
+      "aiContext": {
+        "successCriteria": [
+          "Handles four basic operations",
+          "Reports invalid operators"
+        ],
+        "commonPitfalls": [
+          "Division by zero not handled"
+        ]
+      }
+    },
+    {
+      "id": "practice-todo",
+      "title": "Vector-Powered To-Do",
+      "summary": "Manage a text-based task list.",
+      "prompt": "Build a simple to-do list that stores tasks in a `Vec<String>` and offers add/list/remove commands via stdin.",
+      "starterCode": "use std::io::{self, Write};\n\nfn main() {\n    // TODO: maintain a vector of tasks and simple command loop\n}\n",
+      "aiContext": {
+        "successCriteria": [
+          "Uses a vector to store tasks",
+          "Provides user feedback for each command"
+        ],
+        "commonPitfalls": [
+          "Not trimming input leading to mismatched commands"
+        ]
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-progress-tracker",
+      "title": "Learning Progress Dashboard",
+      "summary": "Persist progress and surface insights from the AI coach.",
+      "prompt": "Create a CLI or web-based tracker that records completed lessons, stores AI feedback summaries, and recommends the next topic based on weak spots.",
+      "starterCode": null,
+      "aiContext": {
+        "successCriteria": [
+          "Stores progress data",
+          "Summarises feedback per module"
+        ],
+        "commonPitfalls": [
+          "Lack of persistent storage"
+        ]
+      }
+    },
+    {
+      "id": "project-mini-compiler",
+      "title": "Rust Snippet Runner",
+      "summary": "Wrap `rustc` or `cargo` to execute user snippets securely.",
+      "prompt": "Build a sandbox that compiles and runs small Rust programs, captures stdout/stderr, and returns results to the caller.",
+      "starterCode": null,
+      "aiContext": {
+        "successCriteria": [
+          "Executes snippets with timeouts",
+          "Sanitises input before execution"
+        ],
+        "commonPitfalls": [
+          "Running code without sandboxing"
+        ]
+      }
+    }
+  ]
+}
